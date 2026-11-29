@@ -23,7 +23,7 @@ export default function ProductCard({ product, user, isDetail = true }: ProductC
 
                 {product.images ? (
                     <img
-                        src={`http://localhost:5000${product.images[0]}`}
+                        src={`https://aura-shop-1.onrender.com/${product.images[0]}`}
                         alt={product.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
