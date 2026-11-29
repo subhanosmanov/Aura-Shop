@@ -1,7 +1,7 @@
 "use server"
 
 import { cookies } from 'next/headers';
-const API_URL = "http://localhost:5000/api";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://aura-shop-1.onrender.com/api";
 
 export async function getMeProfile() {
     const cookieStore = await cookies();

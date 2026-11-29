@@ -8,8 +8,8 @@ export default async function DashboardContent() {
         <div>
             {user ? (
                 user.role === "admin" ? <AdminDashboard /> : <UserDashboard />
-            ) : user.role !== "user" && (
-                <p className="text-gray-500">Zəhmət olmasa daxil olun.</p>
+            ) : (
+                <p className="text-red-500">Zəhmət olmasa daxil olun.</p>
             )}
         </div>
     )

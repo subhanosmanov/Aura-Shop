@@ -1,4 +1,5 @@
-const API_URL = 'http://localhost:5000/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://aura-shop-1.onrender.com/api";
+
 import { cookies } from 'next/headers';
 
 export async function getBasket(userId: string) {
