@@ -1,4 +1,5 @@
-const Category = require('../../models/Category');
+const Category = require("../../models/Category");
+const Product = require("../../models/Product");
 
 const deleteCategory = async (req, res) => {
     try {
