@@ -7,7 +7,7 @@ export default async function DashboardContent() {
     return (
         <div>
             {user ? (
-                user.role === "admin" ? <AdminDashboard /> : <UserDashboard />
+                user.role === "admin" && <AdminDashboard />
             ) : (
                 <p className="text-red-500">Zəhmət olmasa daxil olun.</p>
             )}
