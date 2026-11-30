@@ -1,22 +1,37 @@
 const Product = require("../../models/Product");
+const cloudinary = require("../../config/cloudinary"); // Fayl yolunun strukturunuza uyğun olduğundan əmin olun
+
+const uploadToCloudinary = (fileBuffer) => {
+    return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+            { folder: "aurashop/products" },
+            (error, result) => {
+                if (error) return reject(error);
+                resolve(result);
+            }
+        );
+        stream.end(fileBuffer);
+    });
+};
 
 const createProduct = async (req, res) => {
     try {
         const { title, description, price, stock, category } = req.body;
 
-        let imageUrl = '';
-        console.log("Gələn body:", req.body);
-        console.log("Gələn file:", req.file);
+        let images = [];
+
         if (req.file) {
-            imageUrl = `/uploads/${req.file.filename}`;
+            const result = await uploadToCloudinary(req.file.buffer);
+            images = [result.secure_url];
         }
+
         const newProduct = new Product({
             title,
             description,
             price,
             stock,
-            images: imageUrl,
-            category // Bura həmin kateqoriyanın ID-si gələcək (məsələn: "670f1234abcd...")
+            images,
+            category
         });
 
         await newProduct.save();
@@ -27,6 +42,7 @@ const createProduct = async (req, res) => {
             product: newProduct
         });
     } catch (error) {
+        console.error("createProduct xətası:", error);
         res.status(500).json({ success: false, message: error.message });
     }
 };

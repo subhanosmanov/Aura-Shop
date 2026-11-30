@@ -1,18 +1,9 @@
 const multer = require('multer');
-const path = require('path');
 
-// Disk Storage konfiqurasiyası
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, 'uploads/'); // Şəkillərin saxlanılacağı qovluq
-  },
-  filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-    cb(null, uniqueSuffix + path.extname(file.originalname)); // Orijinal uzantını saxlayırıq
-  }
-});
+// Şəkilləri diskə yox, müvəqqəti yaddaşa (RAM) yazırıq
+const storage = multer.memoryStorage();
 
-// Yalnız şəkil fayllarına icazə vermək üçün filter (şərt)
+// Yalnız şəkil fayllarına icazə vermək üçün filter
 const fileFilter = (req, file, cb) => {
   if (file.mimetype.startsWith('image/')) {
     cb(null, true);

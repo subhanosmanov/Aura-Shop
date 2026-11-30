@@ -20,7 +20,7 @@ const verifyToken = require('../middlewares/authMiddleware');
 const { verifyAdmin } = require('../middlewares/verifyAdmin');
 const upload = require('../middlewares/uploadMiddleware');
 
-router.post('/', verifyToken, verifyAdmin, upload.single('images'), createProduct);
+router.post('/', verifyToken, verifyAdmin, upload.single('images', 5), createProduct);
 router.delete('/:id', verifyToken, verifyAdmin, deleteProduct);
 router.get('/', getProducts);
 router.get('/search', searchProducts);
