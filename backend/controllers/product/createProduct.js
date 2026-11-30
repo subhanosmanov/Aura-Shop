@@ -19,12 +19,13 @@ const createProduct = async (req, res) => {
         console.log("BODY:", req.body);
         console.log("FILE:", req.file);
         console.log("FILES:", req.files);
+        console.log("FILES3445o:");
         const { title, description, price, stock, category } = req.body;
 
         let images = [];
 
-        if (req.files) {
-            const result = await uploadToCloudinary(req.files.buffer);
+        if (req.file) {
+            const result = await uploadToCloudinary(req.file.buffer);
             images = [result.secure_url];
         }
 
