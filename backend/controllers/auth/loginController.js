@@ -41,11 +41,10 @@ const loginUser = async (req, res) => {
         );
 
         // 4. HttpOnly Cookie yazılması
-        // 4. HttpOnly Cookie yazılması
         res.cookie('token', token, {
-            httpOnly: true,    // JavaScript (localStorage) oxuya bilməz, XSS hücumlarından qoruyur
-            secure: process.env.NODE_ENV === 'production', // Localhost-da (HTTP) false, canlıda (HTTPS) true olur
-            sameSite: 'lax',   // Fərqli portlar/domainlər arası (localhost:3000 -> localhost:5000) işləməsi üçün 'lax' ən yaxşı seçimdir
+            httpOnly: true,    
+            secure: process.env.NODE_ENV === 'production', 
+            sameSite: 'lax',   
             maxAge: 24 * 60 * 60 * 1000 // 1 gün
         });
 

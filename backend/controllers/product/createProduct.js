@@ -1,5 +1,5 @@
 const Product = require("../../models/Product");
-const cloudinary = require("../../config/cloudinary"); // Fayl yolunun strukturunuza uyğun olduğundan əmin olun
+const cloudinary = require("../../config/cloudinary");
 
 const uploadToCloudinary = (fileBuffer) => {
     return new Promise((resolve, reject) => {
@@ -16,12 +16,15 @@ const uploadToCloudinary = (fileBuffer) => {
 
 const createProduct = async (req, res) => {
     try {
+        console.log("BODY:", req.body);
+        console.log("FILE:", req.file);
+        console.log("FILES:", req.files);
         const { title, description, price, stock, category } = req.body;
 
         let images = [];
 
-        if (req.file) {
-            const result = await uploadToCloudinary(req.file.buffer);
+        if (req.files) {
+            const result = await uploadToCloudinary(req.files.buffer);
             images = [result.secure_url];
         }
 
