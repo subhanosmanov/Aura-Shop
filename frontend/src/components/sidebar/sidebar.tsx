@@ -35,7 +35,7 @@ export default function Sidebar({ menuToggle }: SidebarProps) {
                 onClick={menuToggle}
             />
 
-            <aside className="fixed z-50 bg-white left-0 top-0 w-[60%] h-screen md:w-[40%] lg:w-[280px] border-r border-amber-200 shadow-xl flex flex-col">
+            <div className="fixed z-50 bg-white left-0 top-0 w-[60%] h-screen md:w-[40%] lg:w-[280px] border-r border-amber-200 shadow-xl flex flex-col">
                 <div className="h-16 px-5 flex items-center justify-between border-b border-gray-200 bg-amber-50/70">
                     <h2 className="text-base font-bold tracking-wide text-gray-900">
                         Kateqoriyalar
@@ -69,7 +69,7 @@ export default function Sidebar({ menuToggle }: SidebarProps) {
                         ))
                     }
                 </nav>
-            </aside>
+            </div>
         </div>
     );
 }
