@@ -20,7 +20,6 @@ export default async function NavbarAction() {
                 <a href="/register" className="px-4 py-2 border rounded-lg text-sm">
                     Qeydiyyat
                 </a>
-                <a href=""></a>
             </div>)
     )
 }
