@@ -29,6 +29,10 @@ export default function ProductCardActions({ product, user, isDetail }: ProductC
 
     // Səbətə əlavə etmə / çıxarma əməliyyatı
     const handleToggleBasket = async () => {
+        if (!user) {
+            router.push("/login");
+            return;
+        }
         startTransition(async () => {
             try {
                 await addBasket(product);
