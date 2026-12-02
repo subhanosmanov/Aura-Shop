@@ -52,9 +52,11 @@ export default function Sidebar({ menuToggle }: SidebarProps) {
                 </div>
 
                 <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-1.5">
-                    <Link href="/" 
+                    <Link 
+                    href="/" 
+                    onClick={menuToggle}
                     className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium 
-                        transition-colors bg-amber-500 text-white`}>Ana Səhifə</Link>
+                    transition-colors bg-amber-500 text-white`}>Ana Səhifə</Link>
                     {loading ? <SidebarSkeleton /> :
                         categories.map((category: Category) => (
                             <Link
