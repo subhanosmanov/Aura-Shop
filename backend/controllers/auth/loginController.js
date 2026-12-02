@@ -40,7 +40,7 @@ const loginUser = async (req, res) => {
             { expiresIn: '1d' }
         );
 
-        // 4. HttpOnly Cookie yazılması
+        // HttpOnly Cookie yazılması
         res.cookie('token', token, {
             httpOnly: true,    
             secure: process.env.NODE_ENV === 'production', 

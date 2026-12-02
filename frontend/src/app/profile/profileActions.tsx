@@ -1,5 +1,6 @@
 "use client"
 
+import { logout } from '@/services/auth/logout';
 import { RemoveUser } from '@/services/auth/removeUser';
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
@@ -14,6 +15,7 @@ export default function ProfileActions() {
             try {
                 await RemoveUser();
                 router.push('/login');
+                router.refresh();
             } catch (error) {
                 console.error("Hesab silinərkən xəta:", error);
             }
@@ -21,10 +23,10 @@ export default function ProfileActions() {
     }
 
     // Əgər sadəcə sistemdən çıxış etmək (logout) istəyirsinizsə:
-    function handleLogout() {
-        startTransition(async () => {
-            router.push('/login');
-        });
+    async function handleLogout() {
+        await logout();
+        router.push('/login');
+        router.refresh();
     }
 
     return (

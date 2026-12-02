@@ -29,12 +29,12 @@ export default function RegisterPage() {
                     document.cookie = `token=${token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
                 }
             }
-            // Form sahələrini sıfırlayırıq
+            
             setName('');
             setEmail('');
             setPassword('');
 
-            // Ana səhifəyə yönləndiririk
+            router.refresh();
             router.push('/');
 
         } catch (err: any) {
