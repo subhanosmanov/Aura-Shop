@@ -18,7 +18,7 @@ export async function loginUser(userData: { email: string, password: string }) {
         }
 
         const token = data.token ?? data.data?.token;
-
+        
         const cookieStore = await cookies();
         cookieStore.set("token", token, {
             httpOnly: true,
