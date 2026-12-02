@@ -1,5 +1,3 @@
-import { cookies } from "next/headers";
-
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://aura-shop-1.onrender.com/api";
 
 export async function loginUser(userData: { email: string, password: string }) {
@@ -16,17 +14,6 @@ export async function loginUser(userData: { email: string, password: string }) {
         if (!response.ok) {
             throw new Error(data.message || 'Qeydiyyat zamanı xəta baş verdi');
         }
-
-        const token = data.token ?? data.data?.token;
-        
-        const cookieStore = await cookies();
-        cookieStore.set("token", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax", // Eyni domain-də (vercel.app) bütün cihazlarda düzgün işləyir
-            path: "/",
-            maxAge: 24 * 60 * 60, // 1 gün (saniyə ilə)
-        });
 
         return data;
     } catch (error) {
