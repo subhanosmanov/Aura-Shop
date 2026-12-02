@@ -24,9 +24,10 @@ export default function ProfileActions() {
 
     // Əgər sadəcə sistemdən çıxış etmək (logout) istəyirsinizsə:
     async function handleLogout() {
-        await logout();
-        router.push('/login');
-        router.refresh();
+        const isSuccess = await logout();
+        if (isSuccess) {
+            router.refresh();
+        }
     }
 
     return (
