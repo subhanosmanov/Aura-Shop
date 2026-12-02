@@ -22,7 +22,7 @@ export default function Sidebar({ menuToggle }: SidebarProps) {
                 const res = await GetCategories();
                 setCategories(res.categories);
             } catch (error: any) {
-                setError(error);
+                setError(error.message || "Xəta baş verdi");
             } finally { setLoading(false) }
         }
         getData();
@@ -56,12 +56,12 @@ export default function Sidebar({ menuToggle }: SidebarProps) {
                     className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium 
                         transition-colors bg-amber-500 text-white`}>Ana Səhifə</Link>
                     {loading ? <SidebarSkeleton /> :
-                        categories.map((category: Category, index: number) => (
+                        categories.map((category: Category) => (
                             <Link
                                 key={category._id}
                                 onClick={menuToggle}
                                 href={"/category/" + category.slug}
-                                className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors "text-gray-700 hover:bg-amber-50 hover:text-amber-700"`}
+                                className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors text-gray-700 hover:bg-amber-50 hover:text-amber-700"`}
                             >
                                 <span>{category.name}</span>
                                 <span className="text-xs opacity-60">→</span>
