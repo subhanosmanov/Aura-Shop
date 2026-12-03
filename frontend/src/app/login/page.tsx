@@ -20,7 +20,7 @@ export default function LoginPage() {
 
         try {
             const res = await loginUser({ email, password });
-
+            console.log(res)
             const token = res.token;
 
             if (token) {
