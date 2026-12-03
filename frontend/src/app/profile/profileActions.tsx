@@ -19,8 +19,8 @@ export default function ProfileActions() {
         try {
             setIsRemoveProfile(true);
             await RemoveUser();
-            router.push('/login');
             router.refresh();
+            router.push('/login');
         } catch (error: any) {
             setRemoveProfileError(error.message || 'Hesab silinən zaman xəta baş verdi');
         } finally {
