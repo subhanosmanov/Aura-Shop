@@ -21,11 +21,11 @@ export default function LoginPage() {
         try {
             const res = await loginUser({ email, password });
 
-            const token = res.token || res.data?.token;
+            // const token = res.token || res.data?.token;
 
-            if (token) {
-                document.cookie = `token=${token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
-            }
+            // if (token) {
+            //     document.cookie = `token=${token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
+            // }
 
             router.push('/');
             router.refresh();

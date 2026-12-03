@@ -23,12 +23,12 @@ export default function RegisterPage() {
         try {
             const res = await registerUser({ name, email, password });
             const loginRes = await loginUser({ email, password });
-            const token = loginRes.token;
-            if (token) {
-                if (token) {
-                    document.cookie = `token=${token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
-                }
-            }
+            // const token = loginRes.token;
+            // if (token) {
+            //     if (token) {
+            //         document.cookie = `token=${token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
+            //     }
+            // }
             
             setName('');
             setEmail('');
