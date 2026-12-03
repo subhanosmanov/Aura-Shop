@@ -22,7 +22,6 @@ export default function AddProductForm({ categories }: { categories: Category[] 
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
-        console.log(e.target.files?.[0], "fayl;")
         if (file) {
             setImageFile(file);
         }

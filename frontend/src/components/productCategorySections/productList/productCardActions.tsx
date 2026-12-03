@@ -21,7 +21,6 @@ export default function ProductCardActions({ product, user, isDetail }: ProductC
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const [isInBasket, setIsInBasket] = useState<boolean>(initialIsInBasket);
-    console.log(user, "user melumatkarı")
 
     const handleViewDetails = () => {
         router.push(`/details/${product._id}`);

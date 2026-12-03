@@ -29,8 +29,6 @@ export default function LoginPage() {
                 router.refresh();
             }
 
-            console.log(res, "cavabbbb");
-
         } catch (err: any) {
             setError(err.response?.data?.message || err.message || 'Giriş zamanı xəta baş verdi');
         } finally {

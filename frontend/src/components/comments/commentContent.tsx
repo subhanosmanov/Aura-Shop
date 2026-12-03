@@ -11,7 +11,6 @@ interface CommentsPropsType {
 
 export default async function CommentContent({ product, user }: CommentsPropsType) {
     const comments = await GetCommentsByProduct(product._id);
-    console.log("gelen commentler", comments)
 
     return (
         <div className="bg-white rounded-2xl border border-gray-100 shadow-lg p-6 space-y-6">

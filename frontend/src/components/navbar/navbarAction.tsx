@@ -3,7 +3,6 @@ import Link from "next/link";
 import NavbarMenu from "./navbarMenu";
 
 export default async function NavbarAction() {
-    console.log("yenidennnnn yeniden")
     const { user } = await getMeProfile();
     return (
         user ?

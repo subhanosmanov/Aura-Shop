@@ -6,7 +6,6 @@ import { Category } from '@/types/Category';
 
 export default async function ProductListContent({ category }: { category: Category }) {
   const { user } = await getMeProfile();
-  console.log(user, "gəlen user siyahısi");
   let productList = await getProductsByCategory(category._id);
 
   return (

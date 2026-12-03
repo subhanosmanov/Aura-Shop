@@ -11,7 +11,6 @@ export default async function ProductCategorySectionsContent() {
     const { user } = await getMeProfile();
     const response = await GetCategories();
     categoryList = response?.categories;
-    console.log("gelen category list", categoryList)
 
     return (
         <div>

@@ -17,7 +17,6 @@ export default function FilterContent() {
     const [loading, setLoading] = useState<boolean>(true);
 
     const handleApplyFilters = async () => {
-        console.log(categoryId)
         router.push(`/filter?minPrice=${minPrice}&maxPrice=${maxPrice}&sortBy=${sortBy}&categoryId=${categoryId}`);
     };
 

@@ -40,7 +40,6 @@ export default function CommentCard({ comment, product, user }: { comment: Comme
             startTransition(async () => {
                 try {
                     const updatecom = await DeleteComment(product._id, comment._id);
-                    console.log("silinen comm: ", updatecom)
                     router.refresh();
                 } catch (error) {
                     console.log(error);

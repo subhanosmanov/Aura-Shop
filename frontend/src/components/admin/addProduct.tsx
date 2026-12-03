@@ -7,7 +7,6 @@ export default async function AddProduct() {
   try {
     const response = await GetCategories();
     categories = response.categories;
-    console.log("gelen butun categooriesleer", categories);
   } catch (err) {
     console.log(err);
   }

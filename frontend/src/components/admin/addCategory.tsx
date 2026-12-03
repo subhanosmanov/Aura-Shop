@@ -21,7 +21,6 @@ export default function AddCategory() {
     e.preventDefault();
     setError("");
     if (!name || !slug || !image) {
-      console.log("Bütün xanalar doldurulmalıdır!");
       return;
     }
     startTransition(async () => {

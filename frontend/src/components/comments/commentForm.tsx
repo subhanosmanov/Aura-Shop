@@ -37,7 +37,6 @@ export default function CommentForm({ user, product }: CommentFormPropsType) {
         startTransition(async () => {
             try {
                 const response = await AddComment(product._id, text);
-                console.log(response, "gelen resposne");
                 setText("");
                 router.refresh();
             } catch (err: any) {
