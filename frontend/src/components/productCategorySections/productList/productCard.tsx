@@ -41,11 +41,14 @@ export default function ProductCard({ product, user, isDetail = true }: ProductC
                     <p className="text-sm text-gray-600 mt-1 line-clamp-2">
                         {product.description}
                     </p>
+                    <div className='flex justify-between items-center'>
                     {product.price && (
                         <p className="mt-2 text-lg font-bold text-gray-900">
                             {product.price} ₼
                         </p>
                     )}
+                    <span className='text-green-600'>sadəcə <span className='text-red-500'>{product.stock}</span> ədəd qaldı</span>
+                    </div>
                 </div>
 
                 {/* Düymələr */}
