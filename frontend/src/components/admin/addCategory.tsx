@@ -27,13 +27,12 @@ export default function AddCategory() {
       try {
         const res = await CreateCategory({ name, slug, image });
         // window.location.reload();
-        router.refresh();
-      } catch (error: any) {
-        setError(error?.message)
-      } finally {
         setName("");
         setSlug("");
         setImage("");
+        router.refresh();
+      } catch (error: any) {
+        setError(error?.message)
       }
     })
   }
