@@ -17,7 +17,7 @@ export default function AddCategory() {
     setName(e.target.value);
   }
 
-   function handleAddCategory(e: React.FormEvent<HTMLFormElement>) {
+  function handleAddCategory(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
     if (!name || !slug || !image) {
@@ -26,14 +26,14 @@ export default function AddCategory() {
     startTransition(async () => {
       try {
         const res = await CreateCategory({ name, slug, image });
-        setName("");
-        setSlug("");
-        setImage("");
         // window.location.reload();
         router.refresh();
       } catch (error: any) {
-        console.error("XƏTA BAŞ VERDİ:", error);
         setError(error?.message)
+      } finally {
+        setName("");
+        setSlug("");
+        setImage("");
       }
     })
   }
@@ -69,7 +69,7 @@ export default function AddCategory() {
           />
         </div>
 
-        <div>
+        {/* <div>
           <label className="block text-sm font-semibold text-gray-700 mb-1">Kateqoriya Şəkli (URL)</label>
           <input
             type="text"
@@ -79,7 +79,7 @@ export default function AddCategory() {
             className="w-full border border-gray-200 p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-black text-sm"
             required
           />
-        </div>
+        </div> */}
 
         {error && (
           <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
@@ -92,7 +92,7 @@ export default function AddCategory() {
           type="submit"
           className="w-full bg-black text-white py-3 rounded-xl font-medium hover:bg-gray-800 transition shadow-sm mt-2"
         >
-          {isPending ? "yuklenir..." : "Kateqoriya Əlavə Et"}
+          {isPending ? "Yüklənir..." : "Kateqoriya Əlavə Et"}
         </button>
       </form>
     </div>
