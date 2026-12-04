@@ -10,28 +10,28 @@ export default function AddCategory() {
 
   const [name, setName] = useState<string>("");
   const [slug, setSlug] = useState<string>("");
-  const [image, setImage] = useState<string>("");
+  // const [image, setImage] = useState<string>("");
   const [error, setError] = useState<string>("");
 
   function handleNameChange(e: React.ChangeEvent<HTMLInputElement>) {
     setName(e.target.value);
   }
 
-  function handleAddCategory(e: React.FormEvent<HTMLFormElement>) {
+   function handleAddCategory(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
-    if (!name || !slug || !image) {
+    if (!name || !slug) {
       return;
     }
     startTransition(async () => {
       try {
-        const res = await CreateCategory({ name, slug, image });
-        // window.location.reload();
+        const res = await CreateCategory({ name, slug });
         setName("");
         setSlug("");
-        setImage("");
+        // window.location.reload();
         router.refresh();
       } catch (error: any) {
+        console.error("XƏTA BAŞ VERDİ:", error);
         setError(error?.message)
       }
     })
@@ -67,18 +67,6 @@ export default function AddCategory() {
             required
           />
         </div>
-
-        {/* <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-1">Kateqoriya Şəkli (URL)</label>
-          <input
-            type="text"
-            placeholder="https://example.com/category.jpg"
-            value={image}
-            onChange={(e) => setImage(e.target.value)}
-            className="w-full border border-gray-200 p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-black text-sm"
-            required
-          />
-        </div> */}
 
         {error && (
           <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
