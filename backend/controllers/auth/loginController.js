@@ -33,14 +33,14 @@ const loginUser = async (req, res) => {
             return res.status(400).json({ message: 'Email və ya şifrə yanlışdır!' });
         }
 
-        // 3. JWT Token yaradaq
+        // 3. JWT Token
         const token = jwt.sign(
             { id: user._id, email: user.email, role: user.role },
             process.env.JWT_SECRET,
-            { expiresIn: '1d' }
+            { expiresIn: '7d' }
         );
 
-        // HttpOnly Cookie yazılması
+        // HttpOnly Cookie
         const isProduction = process.env.NODE_ENV === "production";
 
         res.cookie("token", token, {
@@ -48,7 +48,7 @@ const loginUser = async (req, res) => {
             secure: isProduction,
             sameSite: isProduction ? "none" : "lax",
             path: "/",
-            maxAge: 24 * 60 * 60 * 1000, // 1 gün
+            maxAge: 7 * 24 * 60 * 60 * 1000, // 1 gün
         });
 
         res.status(200).json({
