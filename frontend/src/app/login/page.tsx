@@ -20,11 +20,9 @@ export default function LoginPage() {
 
         try {
             const res = await loginUser({ email, password });
-            console.log(res)
-            const token = res.token;
-
-            if (token) {
-                document.cookie = `token=${token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
+       
+            if (res?.token || res?.user) {
+                // document.cookie = `token=${res.token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
                 router.push('/');
                 router.refresh();
             }
